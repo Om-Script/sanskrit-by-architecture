@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanskrit by Architecture // Official Errata & Companion Desk</title>
+  <title>Book 1 Errata | Sanskrit by Architecture</title>
   <meta name="description" content="Official Errata, Technical Addenda, and Community Issue Registry for 'Sanskrit by Architecture: Decoding the Rāmāyaṇa' by Timothy A. George.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2307090e'/><text x='50%' y='68%' font-size='50' text-anchor='middle' fill='%23f59e0b' font-family='sans-serif' font-weight='bold'>वाक्</text></svg>">
-  
+
   <!-- Modern Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,7 @@
 
     body {
       background-color: var(--bg-primary);
-      background-image: 
+      background-image:
         radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.08) 0px, transparent 45%),
         radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.06) 0px, transparent 45%),
         radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.05) 0px, transparent 55%);
@@ -516,7 +516,7 @@
 
     .search-box {
       flex: 1;
-      min-width: 260px;
+      min-width: min(260px, 100%);
       position: relative;
     }
 
@@ -664,22 +664,10 @@
       box-shadow: 0 0 8px var(--accent-emerald);
     }
 
-    .code-snippet {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      background: rgba(0, 0, 0, 0.4);
-      padding: 4px 8px;
-      border-radius: 4px;
-      border: 1px solid var(--border-subtle);
-      color: #e2e8f0;
-      display: inline-block;
-      margin-top: 4px;
-    }
-
     /* Interactive Form */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: 20px;
       margin-bottom: 20px;
     }
@@ -696,8 +684,8 @@
       color: var(--text-muted);
     }
 
-    .form-group input, 
-    .form-group select, 
+    .form-group input,
+    .form-group select,
     .form-group textarea {
       background: var(--bg-secondary);
       border: 1px solid var(--border-subtle);
@@ -717,8 +705,8 @@
       font-size: 0.85rem;
     }
 
-    .form-group input:focus, 
-    .form-group select:focus, 
+    .form-group input:focus,
+    .form-group select:focus,
     .form-group textarea:focus {
       border-color: var(--accent-saffron);
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
@@ -815,55 +803,6 @@
     }
 
     /* Toolchain Box */
-    .toolchain-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-    }
-
-    .toolchain-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .toolchain-box h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .terminal-code {
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-    }
-
-    .copy-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      cursor: pointer;
-      padding: 4px;
-      transition: var(--transition);
-    }
-
-    .copy-btn:hover {
-      color: var(--text-main);
-    }
-
     /* Toast Notification */
     #toast {
       position: fixed;
@@ -900,6 +839,29 @@
       color: var(--accent-saffron);
       text-decoration: none;
     }
+    .series-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 20px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+    }
+
+    .series-nav a {
+      color: var(--accent-saffron);
+      text-underline-offset: 0.2em;
+    }
+
+    @media (max-width: 42rem) {
+      .container { padding-inline: 16px; }
+      .header-inner, .header-links { flex-wrap: wrap; gap: 10px; }
+      .header-inner { height: auto; padding-block: 12px; }
+      .brand-title { flex-wrap: wrap; }
+      .cover-tabs { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+      .section-card { padding: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -933,26 +895,34 @@
     </div>
   </header>
 
+  <nav class="series-nav" aria-label="Series navigation">
+    <a href="https://om-script.github.io/Om-Script/">Interactive Studio</a>
+    <a href="https://om-script.github.io/Om-Script/book1_cover.html">Book 1 Cover</a>
+    <a href="https://om-script.github.io/Om-Script/book2_cover.html">Book 2 Cover</a>
+    <a href="https://om-script.github.io/Om-Script/book3_cover.html">Book 3 Cover</a>
+  </nav>
+
   <main class="container">
 
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-badge">
-        <span>●</span> Official Publication Errata & Technical Registry
+        <span>●</span> Official Errata & Technical Registry
       </div>
-      <h1 class="hero-title">Sanskrit by Architecture</h1>
+      <h1 class="hero-title">Book 1 Errata</h1>
       <p class="hero-subtitle">
-        Decoding the Rāmāyaṇa through Pāṇini's 2,400-Year-Old Generative Compiler.  
-        Live errata, verified corrections, and technical addenda for the print edition.
+        <cite>Sanskrit by Architecture: Decoding the Rāmāyaṇa</cite>
       </p>
       <div class="hero-meta">
         <span><strong>Author:</strong> Timothy A. George</span>
         <span>•</span>
         <span><strong>Trim:</strong> 7.0" × 10.0" Amazon KDP</span>
         <span>•</span>
-        <span><strong>Print Pages:</strong> 216 Pages</span>
+        <span><strong>Print Pages:</strong> 234 Pages</span>
         <span>•</span>
-        <span><strong>Current Master:</strong> v1.1 LTS</span>
+        <span><strong>Paperback ISBN:</strong> 9798149188048</span>
+        <span>•</span>
+        <span><strong>Status:</strong> Unpublished proof draft, KDP preview approved</span>
       </div>
 
       <!-- 3D Book Cover & Full Wrap Showcase -->
@@ -963,7 +933,7 @@
             <span>📖</span> Front Cover
           </button>
           <button class="cover-tab-btn" onclick="switchCoverView('spine')">
-            <span>🏛️</span> Spine Strip (0.486")
+            <span>🏛️</span> Spine Strip (0.5270")
           </button>
           <button class="cover-tab-btn" onclick="switchCoverView('back')">
             <span>📑</span> Back Cover
@@ -979,7 +949,7 @@
             <img src="cover_final.jpg" alt="Sanskrit by Architecture Front Cover" class="cover-img">
           </div>
           <div class="cover-caption">
-            Cosmic Kodaṇḍa-Rāma • Kaṭha Upaniṣad Sandhi Inscription • Author along Bottom Edge • Intact Subtitles
+            Illustrated Cover Edition • Śreyaśca Preyaśca Golem Artwork • Author along Bottom Edge
           </div>
         </div>
 
@@ -989,7 +959,7 @@
             <img src="spine_full_preview.png" alt="Sanskrit by Architecture Complete Spine Strip" class="spine-img">
           </div>
           <div class="cover-caption">
-            Regenerated Pristine Spine Strip (0.486") • Zero Cutoff: Full "SANSKRIT BY ARCHITECTURE" • Sacred ॐ • IAST Diacritics • Author
+            234-Page Spine Strip (0.5270") • Sacred ॐ • DECODING THE RĀMĀYAṆA • Author
           </div>
         </div>
 
@@ -999,7 +969,7 @@
             <img src="back_cover_final.jpg" alt="Sanskrit by Architecture Back Cover" class="cover-img">
           </div>
           <div class="cover-caption">
-            Verified Typo Corrections: "Rāmāyaṇa" Diacritics • Roman Serif "exposes" • Solid Roman "arbitrary"
+            Classical Sanskrit in Practice • Sound &amp; Script, Roots &amp; Endings, Epic Readings &amp; Reference Material
           </div>
         </div>
 
@@ -1009,17 +979,18 @@
             <img src="Ramayana_Full_Wrap.jpg" alt="Sanskrit by Architecture Full Wrap Print Jacket" class="wrap-img">
           </div>
           <div class="cover-caption">
-            Amazon KDP 7" × 10" Full Wrap Spread • Back Cover + Restored Spine (0.486") + Front Cover • 300 DPI Print Calibrated
+            Amazon KDP 7" × 10" Full Wrap Spread • 14.776944" × 10.25" • Back Cover + Spine (0.5270") + Illustrated Front Cover
           </div>
         </div>
 
         <!-- Publishing Specs Badges -->
         <div class="cover-specs-row">
           <span class="spec-pill">7.0" × 10.0" Trim</span>
-          <span class="spec-pill">216 Pages (White 50#)</span>
-          <span class="spec-pill">0.486" Spine Width</span>
-          <span class="spec-pill">300 DPI Print Calibrated</span>
-          <a href="https://github.com/om-script/sanskrit-by-architecture/blob/main/amazonkdpBrief.md" target="_blank" class="spec-link">KDP Brief ↗</a>
+          <span class="spec-pill">234 Pages (White Paper)</span>
+          <span class="spec-pill">0.5270" Spine Width</span>
+          <span class="spec-pill">14.776944" × 10.25" Spread</span>
+          <span class="spec-pill">Web Cover Preview</span>
+          <a href="https://github.com/om-script/sanskrit-by-architecture" target="_blank" rel="noopener" class="spec-link">Repository ↗</a>
         </div>
       </div>
     </section>
@@ -1028,18 +999,18 @@
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">Master Compilation</div>
-        <div class="stat-value" style="color: var(--accent-emerald);">v1.1 (Synced)</div>
-        <div class="stat-desc">CompleteBook-Final.pdf verified with 0 errors</div>
+        <div class="stat-value" style="color: var(--accent-emerald);">234 Pages</div>
+        <div class="stat-desc">Dec 2026 KDP build (0 missing chars, 0 LaTeX errors)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Tracked Adjustments</div>
-        <div class="stat-value" style="color: var(--accent-saffron);">4 Items</div>
-        <div class="stat-desc">Ch 7 Alias Table, Ch 11 Halftime, Repo Links, Cover Suite</div>
+        <div class="stat-label">Audit Items Resolved</div>
+        <div class="stat-value" style="color: var(--accent-saffron);">7 Corrections</div>
+        <div class="stat-desc">See the verified errata below</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Code Engines</div>
-        <div class="stat-value" style="color: var(--accent-cyan);">Scala 3 + Py3</div>
-        <div class="stat-desc">Full runnable computational proofs</div>
+        <div class="stat-label">Paperback ISBN</div>
+        <div class="stat-value" style="color: var(--accent-cyan);">9798149188048</div>
+        <div class="stat-desc">Assigned to the current proof draft</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Reader Submissions</div>
@@ -1056,7 +1027,7 @@
             <span>📋</span> Verified Errata & Editorial Addenda
           </h2>
           <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 4px;">
-            Filter and search confirmed revisions across all 13 chapters and appendices.
+            Search verified corrections or filter by category.
           </p>
         </div>
       </div>
@@ -1065,12 +1036,12 @@
       <div class="toolbar">
         <div class="search-box">
           <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-          <input type="text" id="searchInput" placeholder="Search errata by chapter, word, or topic..." onkeyup="filterTable()">
+          <input type="text" id="searchInput" aria-label="Search errata" placeholder="Search errata by chapter or topic" oninput="filterTable()">
         </div>
         <div class="filter-pills">
           <button class="filter-btn active" onclick="setFilter('all', this)">All Items</button>
           <button class="filter-btn" onclick="setFilter('clarification', this)">Clarification</button>
-          <button class="filter-btn" onclick="setFilter('pacing', this)">Pacing & Structure</button>
+          <button class="filter-btn" onclick="setFilter('pacing', this)">Pacing, Structure &amp; Citations</button>
           <button class="filter-btn" onclick="setFilter('infrastructure', this)">Infrastructure</button>
           <button class="filter-btn" onclick="setFilter('typography', this)">Typography & Cover</button>
         </div>
@@ -1083,8 +1054,8 @@
             <tr>
               <th style="width: 80px;">Item</th>
               <th style="width: 140px;">Location</th>
-              <th>Printed Text / Previous State</th>
-              <th>Master Revision / Correction</th>
+              <th>Issue</th>
+              <th>Correction</th>
               <th style="width: 130px;">Classification</th>
               <th style="width: 110px;">Status</th>
             </tr>
@@ -1092,62 +1063,86 @@
           <tbody>
             <tr data-category="clarification">
               <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent-saffron);">#001</td>
-              <td><strong>Chapter 7</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">Pre-Flight Lexicon</span></td>
+              <td><strong>Ch. 4 &amp; Lexicon</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">Sandhi &amp; Roots</span></td>
               <td>
-                <em>"The Lexical Transition: Navigating Poetic Synonyms"</em><br>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">Defensive callout warning reader about vocabulary shifts without mechanical bridge.</span>
+                <em>Sandhi Case 29 and root meanings</em><br>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Palatalization rule needed Pāṇini 8.4.40 / 8.4.63 alignment and root disambiguation.</span>
               </td>
               <td>
-                <strong>The Alias System & Semantic Aliasing</strong><br>
-                Replaced with 5-row polymorphic bridge table (<span class="code-snippet">dhanus ⟶ cāpa</span>, <span class="code-snippet">bāhu ⟶ bhuja</span>, <span class="code-snippet">rāma ⟶ rāghava</span>). Added scaffolding reminder before v. 1.1.
+                <strong>Sandhi &amp; Monier-Williams Alignment</strong><br>
+                Corrected the palatalization rule in Sandhi Case 29, distinguished two verbal roots with the same spelling, and checked the etymologies against Monier-Williams.
               </td>
               <td><span class="badge-tag badge-clarification">Clarification</span></td>
-              <td><span class="badge-status">v1.1 Master</span></td>
+              <td><span class="badge-status">Dec 2026 Build</span></td>
             </tr>
 
             <tr data-category="pacing">
               <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent-saffron);">#002</td>
-              <td><strong>Chapter 11</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">Kumbhakarṇa Combat</span></td>
+              <td><strong>Ch. 11–13</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">Epic Citations</span></td>
               <td>
-                <em>Unbroken 12-Verse Marathon</em><br>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">Continuous 12 battle stanzas across 21 pages without psychological pause.</span>
+                <em>Vulgate vs. BORI Sarga Numbering</em><br>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Yuddha Kāṇḍa citations needed explicit Critical Edition cross-references alongside Bāla Kāṇḍa and Gītā checks.</span>
               </td>
               <td>
-                <strong>Combat Checkpoint: Halftime Analysis</strong><br>
-                Inserted recap checkpoint after Verse 144, separating Round 1 (Assault & Arm Cleaving) from Round 2 (Dual Foot Severing & Decapitation).
+                <strong>DCS CoNLL-U &amp; BORI Verification</strong><br>
+                Checked the Rāmāyaṇa and Bhagavad Gītā citations and added Critical Edition cross-references where the sarga numbering differs.
               </td>
-              <td><span class="badge-tag badge-pacing">Pacing</span></td>
-              <td><span class="badge-status">v1.1 Master</span></td>
+              <td><span class="badge-tag badge-pacing">Citations</span></td>
+              <td><span class="badge-status">Dec 2026 Build</span></td>
             </tr>
 
             <tr data-category="infrastructure">
               <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent-saffron);">#003</td>
-              <td><strong>Imprint & Appendix</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">Frontmatter & App A</span></td>
+              <td><strong>All 19 Files</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">Manuscript and proof</span></td>
               <td>
-                <em>Stand-alone Code Instructions</em><br>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">Readers had to type code directly from printed page without canonical repo link.</span>
+                <em>Consistency across manuscript files</em><br>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">The separate manuscript files needed to match the compiled proof.</span>
               </td>
               <td>
-                <strong>Companion Repository Link Added</strong><br>
-                Injected official GitHub URL (<span class="code-snippet">github.com/.../sanskrit-by-architecture</span>) and 1-click git clone command into copyright page, Intro, and Appendix A.
+                <strong>234-page proof</strong><br>
+                Synchronized all 19 manuscript files and verified the rebuilt proof.
               </td>
               <td><span class="badge-tag badge-infrastructure">Infrastructure</span></td>
-              <td><span class="badge-status">v1.1 Master</span></td>
+              <td><span class="badge-status">Dec 2026 Build</span></td>
             </tr>
 
             <tr data-category="typography">
               <td style="font-family: var(--font-mono); font-weight: 600; color: var(--accent-saffron);">#004</td>
-              <td><strong>Cover & Spine</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">Print Wrap & Spine</span></td>
+              <td><strong>Cover &amp; Spine</strong><br><span style="color: var(--text-dim); font-size: 0.78rem;">234-Page Wrap</span></td>
               <td>
-                <em>Spine Title Cutoff & Back Cover Typos</em><br>
-                <span style="font-size: 0.8rem; color: var(--text-muted);">Spine title sliced off at hinge (<code>SANSKRIT BY ARCHIT</code>). Back cover had <code>Rämāyana</code> umlauts, <code>esposes</code>, and <code>arhitrary</code>.</span>
+                <em>Wrap dimensions and bottom bleed</em><br>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">The earlier wrap had a narrow white strip along the bottom bleed.</span>
               </td>
               <td>
-                <strong>Pristine Spine Regeneration & Typo Correction</strong><br>
-                Full spine strip regenerated with complete title <strong>SANSKRIT BY ARCHITECTURE</strong> (zero cutoff), sacred ॐ, IAST subtitle, and author. Front cover author realigned to bottom edge with gold rules. Back cover typos corrected to <span class="code-snippet">Rāmāyaṇa</span>, <span class="code-snippet">exposes</span>, and <span class="code-snippet">arbitrary</span>.
+                <strong>234-Page Illustrated Wrap &amp; Bleed Fix</strong><br>
+                Adjusted the wrap to the 234-page proof and removed the white strip.
               </td>
               <td><span class="badge-tag badge-typography">Typography</span></td>
-              <td><span class="badge-status">v1.1 Master</span></td>
+              <td><span class="badge-status">Dec 2026 Fix</span></td>
+            </tr>
+            <tr data-category="clarification">
+              <td>#005</td>
+              <td><strong>Chapter 7</strong></td>
+              <td>Looking up poetic synonyms</td>
+              <td>Reworked the explanation of how to look up poetic synonyms.</td>
+              <td><span class="badge-tag badge-clarification">Clarification</span></td>
+              <td><span class="badge-status">Earlier revision</span></td>
+            </tr>
+            <tr data-category="pacing">
+              <td>#006</td>
+              <td><strong>Chapter 11</strong></td>
+              <td>Reading exercise pacing</td>
+              <td>Added a checkpoint midway through the combat passage to break up the reading exercise.</td>
+              <td><span class="badge-tag badge-pacing">Pacing</span></td>
+              <td><span class="badge-status">Earlier revision</span></td>
+            </tr>
+            <tr data-category="infrastructure">
+              <td>#007</td>
+              <td><strong>Publication details and Appendix A</strong></td>
+              <td>Companion resources</td>
+              <td>Added a link to the companion repository for readers following the technical examples.</td>
+              <td><span class="badge-tag badge-infrastructure">Infrastructure</span></td>
+              <td><span class="badge-status">Earlier revision</span></td>
             </tr>
           </tbody>
         </table>
@@ -1162,7 +1157,7 @@
             <span>✍️</span> Submit an Errata or Typo Report
           </h2>
           <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 4px;">
-            Spotted an issue? Generate a pre-filled GitHub Issue or copy formatted markdown in one click.
+            Open a pre-filled GitHub issue or copy your report as Markdown. GitHub receives the report when you open the draft. Submitted issues are public.
           </p>
         </div>
       </div>
@@ -1173,9 +1168,9 @@
         <div class="community-text">
           <strong>Looking for Conceptual Q&amp;A or Reading Exercises?</strong>
           <p>
-            If you have questions about verse syntax, Sandhi rules, or want to discuss exercises with other readers, join the conversation in 
-            <a href="https://github.com/om-script/sanskrit-by-architecture/discussions" target="_blank" rel="noopener">GitHub Discussions ➔</a>. 
-            Use the form below exclusively for reporting confirmed typographical or technical errata in the printed book.
+            If you have questions about verse syntax, Sandhi rules, or want to discuss exercises with other readers, join the conversation in
+            <a href="https://github.com/om-script/sanskrit-by-architecture/discussions" target="_blank" rel="noopener">GitHub Discussions ➔</a>.
+            Use the form below exclusively for reporting confirmed typographical or technical errata in the book.
           </p>
         </div>
       </div>
@@ -1185,19 +1180,19 @@
           <div class="form-group">
             <label for="chSelect">Chapter or Division</label>
             <select id="chSelect" required>
-              <option value="Chapter 1">Chapter 1: The Architecture of a Word</option>
-              <option value="Chapter 2">Chapter 2: The Nominal System (Kārakas)</option>
-              <option value="Chapter 3">Chapter 3: The Kinetic State Machine (Dhātu)</option>
-              <option value="Chapter 4">Chapter 4: The Collision Boundary (Sandhi)</option>
-              <option value="Chapter 5">Chapter 5: Modular Word Building (Samāsa)</option>
-              <option value="Chapter 6">Chapter 6: The Script Gate (Devanāgarī)</option>
-              <option value="Chapter 7" selected>Chapter 7: The Relative-Correlative Engine</option>
-              <option value="Chapter 8">Chapter 8: The Queen and the King</option>
-              <option value="Chapter 9">Chapter 9: The Workhorse of Epic Prose (-ta)</option>
-              <option value="Chapter 10">Chapter 10: The Infinitive of Purpose (-tum)</option>
-              <option value="Chapter 11">Chapter 11: Capstone I — Kumbhakarṇa</option>
-              <option value="Chapter 12">Chapter 12: Capstone II — Final Arrow to Rāvaṇa</option>
-              <option value="Chapter 13">Chapter 13: The Autonomous Scholar (Gītā)</option>
+              <option value="Chapter 1">Chapter 1</option>
+              <option value="Chapter 2">Chapter 2</option>
+              <option value="Chapter 3">Chapter 3</option>
+              <option value="Chapter 4">Chapter 4</option>
+              <option value="Chapter 5">Chapter 5</option>
+              <option value="Chapter 6">Chapter 6</option>
+              <option value="Chapter 7" selected>Chapter 7</option>
+              <option value="Chapter 8">Chapter 8</option>
+              <option value="Chapter 9">Chapter 9</option>
+              <option value="Chapter 10">Chapter 10</option>
+              <option value="Chapter 11">Chapter 11</option>
+              <option value="Chapter 12">Chapter 12</option>
+              <option value="Chapter 13">Chapter 13</option>
               <option value="Frontmatter">Frontmatter / TOC / Introduction</option>
               <option value="Appendices">Appendices & Lexicons</option>
             </select>
@@ -1214,15 +1209,14 @@
               <option value="Typo / Spelling">Typographical / Diacritic Error</option>
               <option value="Sandhi / Grammatical">Sandhi / Grammatical Derivation</option>
               <option value="Pacing / Clarity">Pacing / Pedagogical Clarity</option>
-              <option value="Code Execution">Scala / Python Code Issue</option>
               <option value="Other">Other Suggestion</option>
             </select>
           </div>
         </div>
 
         <div class="form-group" style="margin-bottom: 20px;">
-          <label for="printedText">Printed Text (As it appears in your copy)</label>
-          <textarea id="printedText" placeholder="Quote the exact printed line or phrase..." required></textarea>
+          <label for="printedText">Issue description</label>
+          <textarea id="printedText" placeholder="Describe the problem in your own words." required></textarea>
         </div>
 
         <div class="form-group" style="margin-bottom: 24px;">
@@ -1244,52 +1238,6 @@
       </form>
     </section>
 
-    <!-- Toolchain Compatibility & Quickstart -->
-    <section class="section-card">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">
-            <span>⚙️</span> Companion Toolchain & Execution Specs
-          </h2>
-          <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 4px;">
-            Verified runtime environments for Appendix A computational models.
-          </p>
-        </div>
-      </div>
-
-      <div class="toolchain-grid">
-        <div class="toolchain-box">
-          <h4>
-            <span style="color: #ef4444;">●</span> Scala 3 Generative Compiler
-          </h4>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">
-            Compiled against Scala 3.3.0+ LTS. Implements Pāṇinian bitmasks, interval guards, and term-rewriting engines.
-          </p>
-          <div class="terminal-code">
-            <span>scala-cli run code/SanskritEngine.scala</span>
-            <button class="copy-btn" onclick="copyText('scala-cli run code/SanskritEngine.scala')" title="Copy Command">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="toolchain-box">
-          <h4>
-            <span style="color: #38bdf8;">●</span> Python 3 Sanskrit Reader Stack
-          </h4>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">
-            Python 3.9 through 3.12 compatible. Handles lossless IAST, Devanāgarī transliteration, and XML dictionary lookups.
-          </p>
-          <div class="terminal-code">
-            <span>python code/static_memory_loader.py</span>
-            <button class="copy-btn" onclick="copyText('python code/static_memory_loader.py')" title="Copy Command">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer class="site-footer">
@@ -1298,9 +1246,9 @@
         <strong>Sanskrit by Architecture: Decoding the Rāmāyaṇa</strong> — © 2026 Timothy A. George. All rights reserved.
       </p>
       <p style="margin-top: 6px;">
-        Maintained on <a href="https://github.com/om-script/sanskrit-by-architecture" target="_blank" rel="noopener">GitHub</a> • 
-        Join <a href="https://github.com/om-script/sanskrit-by-architecture/discussions" target="_blank" rel="noopener">Reader Discussions</a> • 
-        Printed via Amazon KDP (7" × 10")
+        Maintained on <a href="https://github.com/om-script/sanskrit-by-architecture" target="_blank" rel="noopener">GitHub</a> •
+        Join <a href="https://github.com/om-script/sanskrit-by-architecture/discussions" target="_blank" rel="noopener">Reader Discussions</a> •
+        Amazon KDP paperback proof draft (7" × 10")
       </p>
     </div>
   </footer>
@@ -1315,10 +1263,6 @@
       toast.textContent = msg;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    function copyText(txt) {
-      navigator.clipboard.writeText(txt).then(() => showToast("Command copied!"));
     }
 
     let currentCategory = 'all';
@@ -1353,7 +1297,7 @@
       const body = `### Errata Report: ${ch}\n\n` +
         `- **Location / Page:** ${page}\n` +
         `- **Category:** ${cat}\n\n` +
-        `#### Printed Text:\n> ${printed}\n\n` +
+        `#### Issue Description:\n${printed}\n\n` +
         `#### Proposed Correction & Rationale:\n${fix}\n\n` +
         `---\n*Reported via Sanskrit by Architecture Errata Desk*`;
 
@@ -1367,7 +1311,7 @@
         return;
       }
       const url = `${GITHUB_REPO}/issues/new?title=${encodeURIComponent(p.title)}&body=${encodeURIComponent(p.body)}&labels=errata`;
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function copyMarkdown() {
@@ -1380,7 +1324,7 @@
     function switchCoverView(mode) {
       const buttons = document.querySelectorAll('.cover-tab-btn');
       const panels = document.querySelectorAll('.cover-view-panel');
-      
+
       buttons.forEach(b => b.classList.remove('active'));
       panels.forEach(p => p.classList.remove('active'));
 
