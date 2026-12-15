@@ -862,6 +862,39 @@
       .cover-tabs { max-width: 100%; flex-wrap: wrap; justify-content: center; }
       .section-card { padding: 16px; }
     }
+    .companion-video {
+      max-width: 42rem;
+      margin: 0 auto 1.5rem;
+      padding: clamp(0.75rem, 3vw, 1.25rem);
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    .companion-video h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      color: var(--accent-saffron);
+    }
+
+    .companion-video iframe {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    .companion-video a {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: var(--accent-saffron);
+      text-underline-offset: 0.2em;
+    }
+
   </style>
 </head>
 <body>
@@ -993,6 +1026,16 @@
           <a href="https://github.com/om-script/sanskrit-by-architecture" target="_blank" rel="noopener" class="spec-link">Repository ↗</a>
         </div>
       </div>
+    </section>
+
+    <section class="companion-video" aria-labelledby="companion-video-title">
+      <h2 id="companion-video-title">Decoding the Rāmāyaṇa video</h2>
+      <iframe src="https://www.youtube-nocookie.com/embed/K4sBbbuDEJQ"
+              title="Decoding the Rāmāyaṇa: Book 1 companion video"
+              width="640" height="360" loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <a href="https://www.youtube.com/watch?v=K4sBbbuDEJQ">Watch on YouTube</a>
     </section>
 
     <!-- Quick Stats -->
